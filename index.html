@@ -1,0 +1,780 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Aptos;
+	panose-1:2 11 0 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:"Apple Color Emoji";
+	panose-1:0 0 0 0 0 0 0 0 0 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:8.0pt;
+	margin-left:0in;
+	line-height:115%;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+.MsoChpDefault
+	{font-family:"Aptos",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US style='word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoNormal>&lt;!DOCTYPE html&gt;</p>
+
+<p class=MsoNormal>&lt;html lang=&quot;en&quot;&gt;</p>
+
+<p class=MsoNormal>&lt;head&gt;</p>
+
+<p class=MsoNormal>&lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+
+<p class=MsoNormal>&lt;meta name=&quot;viewport&quot;
+content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+
+<p class=MsoNormal>&lt;title&gt;Animal Policy Dashboard&lt;/title&gt;</p>
+
+<p class=MsoNormal>&lt;style&gt;</p>
+
+<p class=MsoNormal>*{box-sizing:border-box;margin:0;padding:0}</p>
+
+<p class=MsoNormal>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe
+UI',sans-serif;background:#f5f5f3;color:#1a1a1a;font-size:14px}</p>
+
+<p class=MsoNormal>a{color:inherit;text-decoration:none}</p>
+
+<p class=MsoNormal>button{font-family:inherit;cursor:pointer}</p>
+
+<p class=MsoNormal>input,select,textarea{font-family:inherit;font-size:13px;padding:6px
+10px;border:0.5px solid
+#ccc;border-radius:7px;background:#fff;color:#1a1a1a;outline:none}</p>
+
+<p class=MsoNormal>input:focus,select:focus{border-color:#888}</p>
+
+<p class=MsoNormal>#app{display:flex;flex-direction:column;min-height:100vh}</p>
+
+<p class=MsoNormal>nav{background:#fff;border-bottom:0.5px solid #ddd;padding:0
+1.5rem;display:flex;align-items:center;gap:0;position:sticky;top:0;z-index:50}</p>
+
+<p class=MsoNormal>.nav-logo{font-weight:600;font-size:15px;padding:0 1rem 0
+0;border-right:0.5px solid
+#ddd;margin-right:1rem;height:52px;display:flex;align-items:center;white-space:nowrap}</p>
+
+<p class=MsoNormal>.nav-tab{padding:0
+1.1rem;height:52px;display:flex;align-items:center;font-size:13px;border-bottom:2px
+solid
+transparent;color:#666;cursor:pointer;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}</p>
+
+<p class=MsoNormal>.nav-tab.active{color:#1a1a1a;border-bottom-color:#1a1a1a;font-weight:500}</p>
+
+<p class=MsoNormal>.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}</p>
+
+<p class=MsoNormal>.refresh-btn{font-size:12px;padding:5px
+13px;border-radius:7px;border:0.5px solid #ccc;background:#fff;color:#444}</p>
+
+<p class=MsoNormal>.last-refresh{font-size:11px;color:#999}</p>
+
+<p class=MsoNormal>main{flex:1;padding:1.5rem;max-width:1200px;margin:0
+auto;width:100%}</p>
+
+<p class=MsoNormal>.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}</p>
+
+<p class=MsoNormal>.stat-card{background:#fff;border-radius:10px;padding:14px
+16px;border:0.5px solid #e5e5e5}</p>
+
+<p class=MsoNormal>.stat-label{font-size:11px;color:#888;margin-bottom:4px}</p>
+
+<p class=MsoNormal>.stat-val{font-size:26px;font-weight:600}</p>
+
+<p class=MsoNormal>.stat-sub{font-size:11px;color:#aaa;margin-top:2px}</p>
+
+<p class=MsoNormal>.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}</p>
+
+<p class=MsoNormal>.pill-btn{font-size:12px;padding:4px
+12px;border-radius:20px;border:0.5px solid
+#ddd;background:transparent;color:#555}</p>
+
+<p class=MsoNormal>.pill-btn.active{background:#f0f0ee;border-color:#aaa;color:#1a1a1a;font-weight:500}</p>
+
+<p class=MsoNormal>.kw-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:#555;cursor:pointer;white-space:nowrap;margin-left:auto}</p>
+
+<p class=MsoNormal>.add-btn{font-size:12px;padding:5px
+13px;border-radius:7px;border:0.5px solid
+#378ADD;background:#E6F1FB;color:#0C447C;font-weight:500}</p>
+
+<p class=MsoNormal>.feed-item{padding:12px
+14px;background:#fff;border-bottom:0.5px solid
+#eee;display:flex;gap:10px;align-items:flex-start}</p>
+
+<p class=MsoNormal>.feed-wrap{border-radius:10px;border:0.5px solid
+#e5e5e5;overflow:hidden}</p>
+
+<p class=MsoNormal>.feed-title{font-size:13px;font-weight:500;line-height:1.4;color:#1a1a1a}</p>
+
+<p class=MsoNormal>.feed-title:hover{text-decoration:underline}</p>
+
+<p class=MsoNormal>.feed-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}</p>
+
+<p class=MsoNormal>.badge{font-size:10px;font-weight:500;padding:2px
+8px;border-radius:20px;white-space:nowrap}</p>
+
+<p class=MsoNormal>.kw-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}</p>
+
+<p class=MsoNormal>.kw-chip{font-size:10px;padding:1px
+7px;border-radius:20px;background:#EAF3DE;color:#3B6D11;border:0.5px solid
+#97C459}</p>
+
+<p class=MsoNormal>.time-ago{font-size:11px;color:#aaa;margin-left:auto;white-space:nowrap}</p>
+
+<p class=MsoNormal>.empty{padding:2rem;text-align:center;color:#aaa;font-size:13px}</p>
+
+<p class=MsoNormal>.tracker-wrap{border-radius:10px;border:0.5px solid
+#e5e5e5;overflow:hidden}</p>
+
+<p class=MsoNormal>.tracker-head{display:grid;padding:8px
+14px;background:#f5f5f3;font-size:11px;color:#888;font-weight:500;gap:8px}</p>
+
+<p class=MsoNormal>.tracker-row{display:grid;padding:10px
+14px;gap:8px;border-top:0.5px solid
+#eee;align-items:center;cursor:pointer;background:#fff}</p>
+
+<p class=MsoNormal>.tracker-row:nth-child(even){background:#fafaf8}</p>
+
+<p class=MsoNormal>.tracker-row:hover{background:#f0f0ee}</p>
+
+<p class=MsoNormal>.row-title{font-size:13px;font-weight:500}</p>
+
+<p class=MsoNormal>.row-note{font-size:11px;color:#aaa;margin-top:1px}</p>
+
+<p class=MsoNormal>.status-badge{font-size:11px;font-weight:500;padding:2px
+9px;border-radius:20px;white-space:nowrap}</p>
+
+<p class=MsoNormal>.priority-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}</p>
+
+<p class=MsoNormal>.overdue{color:#A32D2D;font-weight:500}</p>
+
+<p class=MsoNormal>.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:200}</p>
+
+<p class=MsoNormal>.modal{background:#fff;border-radius:14px;padding:1.5rem;width:min(520px,95vw);max-height:90vh;overflow-y:auto;border:0.5px
+solid #ddd}</p>
+
+<p class=MsoNormal>.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}</p>
+
+<p class=MsoNormal>.modal-title{font-weight:500;font-size:15px}</p>
+
+<p class=MsoNormal>.modal-close{background:none;border:none;font-size:20px;color:#888;line-height:1}</p>
+
+<p class=MsoNormal>.field-group{margin-bottom:12px}</p>
+
+<p class=MsoNormal>.field-label{font-size:11px;color:#888;margin-bottom:4px;display:block}</p>
+
+<p class=MsoNormal>.field-group input,.field-group select,.field-group
+textarea{width:100%}</p>
+
+<p class=MsoNormal>.field-group textarea{resize:vertical}</p>
+
+<p class=MsoNormal>.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem}</p>
+
+<p class=MsoNormal>.btn-cancel{padding:6px 16px;border-radius:7px;border:0.5px
+solid #ddd;background:#fff;font-size:13px}</p>
+
+<p class=MsoNormal>.btn-save{padding:6px 16px;border-radius:7px;border:0.5px
+solid #378ADD;background:#E6F1FB;color:#0C447C;font-size:13px;font-weight:500}</p>
+
+<p class=MsoNormal>.btn-delete{padding:6px 14px;border-radius:7px;border:0.5px
+solid
+#f09595;background:#FCEBEB;color:#A32D2D;font-size:13px;margin-right:auto}</p>
+
+<p class=MsoNormal>.kw-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}</p>
+
+<p class=MsoNormal>.kw-pill{font-size:12px;padding:4px
+12px;border-radius:20px;background:#EAF3DE;color:#3B6D11;border:0.5px solid
+#97C459}</p>
+
+<p class=MsoNormal>.source-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}</p>
+
+<p class=MsoNormal>.source-card{background:#fff;border-radius:10px;border:0.5px
+solid #e5e5e5;padding:12px 14px}</p>
+
+<p class=MsoNormal>.source-name{font-size:13px;font-weight:500;margin-bottom:2px}</p>
+
+<p class=MsoNormal>.source-link{font-size:11px;color:#378ADD;display:block;margin-top:4px;word-break:break-all}</p>
+
+<p class=MsoNormal>@media(max-width:700px){.stat-grid{grid-template-columns:repeat(2,1fr)}}</p>
+
+<p class=MsoNormal>&lt;/style&gt;</p>
+
+<p class=MsoNormal>&lt;/head&gt;</p>
+
+<p class=MsoNormal>&lt;body&gt;</p>
+
+<p class=MsoNormal>&lt;div id=&quot;app&quot;&gt;</p>
+
+<p class=MsoNormal>&lt;nav&gt;</p>
+
+<p class=MsoNormal>  &lt;div class=&quot;nav-logo&quot;&gt;Animal Policy
+Dashboard&lt;/div&gt;</p>
+
+<p class=MsoNormal>  &lt;button class=&quot;nav-tab active&quot;
+onclick=&quot;showTab('feed',this)&quot;&gt;Intelligence feed&lt;/button&gt;</p>
+
+<p class=MsoNormal>  &lt;button class=&quot;nav-tab&quot;
+onclick=&quot;showTab('tracker',this)&quot;&gt;Operations
+tracker&lt;/button&gt;</p>
+
+<p class=MsoNormal>  &lt;button class=&quot;nav-tab&quot;
+onclick=&quot;showTab('sources',this)&quot;&gt;Sources &amp;amp;
+keywords&lt;/button&gt;</p>
+
+<p class=MsoNormal>  &lt;div class=&quot;nav-right&quot;&gt;</p>
+
+<p class=MsoNormal>    &lt;span class=&quot;last-refresh&quot;
+id=&quot;lastRefresh&quot;&gt;&lt;/span&gt;</p>
+
+<p class=MsoNormal>    &lt;button class=&quot;refresh-btn&quot;
+onclick=&quot;fetchFeeds()&quot;&gt;Refresh feed&lt;/button&gt;</p>
+
+<p class=MsoNormal>  &lt;/div&gt;</p>
+
+<p class=MsoNormal>&lt;/nav&gt;</p>
+
+<p class=MsoNormal>&lt;main id=&quot;main-content&quot;&gt;&lt;/main&gt;</p>
+
+<p class=MsoNormal>&lt;/div&gt;</p>
+
+<p class=MsoNormal>&lt;script&gt;</p>
+
+<p class=MsoNormal>const KEYWORDS=[&quot;animal testing&quot;,&quot;animal
+methods&quot;,&quot;animal research&quot;,&quot;human relevant
+systems&quot;,&quot;non-human
+primate&quot;,&quot;NHP&quot;,&quot;macaque&quot;,&quot;non-animal
+methods&quot;,&quot;new approach methodology&quot;,&quot;new approach
+methods&quot;,&quot;alternative methods&quot;,&quot;NAMs&quot;];</p>
+
+<p class=MsoNormal>const SOURCES=[</p>
+
+<p class=MsoNormal>  {id:&quot;mace&quot;,cat:&quot;Member
+Offices&quot;,label:&quot;Nancy
+Mace&quot;,url:&quot;https://mace.house.gov&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://mace.house.gov/rss.xml&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;buchanan&quot;,cat:&quot;Member
+Offices&quot;,label:&quot;Vern
+Buchanan&quot;,url:&quot;https://buchanan.house.gov&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://buchanan.house.gov/rss.xml&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;malliotakis&quot;,cat:&quot;Member
+Offices&quot;,label:&quot;Nicole
+Malliotakis&quot;,url:&quot;https://malliotakis.house.gov&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://malliotakis.house.gov/rss.xml&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;quigley&quot;,cat:&quot;Member
+Offices&quot;,label:&quot;Mike
+Quigley&quot;,url:&quot;https://quigley.house.gov&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://quigley.house.gov/rss.xml&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;wan&quot;,cat:&quot;Animal
+Advocacy&quot;,label:&quot;World Animal
+News&quot;,url:&quot;https://worldanimalnews.com&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://worldanimalnews.com/feed/&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;peta&quot;,cat:&quot;Animal
+Advocacy&quot;,label:&quot;PETA&quot;,url:&quot;https://www.peta.org&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://www.peta.org/feed/&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;pcrm&quot;,cat:&quot;Animal
+Advocacy&quot;,label:&quot;PCRM&quot;,url:&quot;https://www.pcrm.org&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://www.pcrm.org/rss&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;wcw&quot;,cat:&quot;Animal
+Advocacy&quot;,label:&quot;White Coat
+Waste&quot;,url:&quot;https://www.whitecoatwaste.org&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://www.whitecoatwaste.org/feed/&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;stat&quot;,cat:&quot;Health
+News&quot;,label:&quot;STAT
+News&quot;,url:&quot;https://www.statnews.com&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://www.statnews.com/feed/&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;reuters&quot;,cat:&quot;Health
+News&quot;,label:&quot;Reuters
+Health&quot;,url:&quot;https://www.reuters.com/business/healthcare-pharmaceuticals/&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://feeds.reuters.com/reuters/healthNews&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;nih&quot;,cat:&quot;Health
+News&quot;,label:&quot;NIH
+News&quot;,url:&quot;https://www.nih.gov/news-events&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://www.nih.gov/news-events/feed.xml&quot;},</p>
+
+<p class=MsoNormal> 
+{id:&quot;nsceb&quot;,cat:&quot;Congressional&quot;,label:&quot;NSCEB&quot;,url:&quot;https://www.biotech.senate.gov&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://www.biotech.senate.gov/feed/&quot;},</p>
+
+<p class=MsoNormal> 
+{id:&quot;ccp&quot;,cat:&quot;Congressional&quot;,label:&quot;CCP
+Committee&quot;,url:&quot;https://selectcommitteeontheccp.house.gov&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://selectcommitteeontheccp.house.gov/rss.xml&quot;},</p>
+
+<p class=MsoNormal>  {id:&quot;fedreg&quot;,cat:&quot;Federal
+Register&quot;,label:&quot;Federal Register
+(HHS/EPA)&quot;,url:&quot;https://www.federalregister.gov&quot;,rss:&quot;https://api.rss2json.com/v1/api.json?rss_url=https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=health-and-human-services-department&amp;conditions%5Bagencies%5D%5B%5D=environmental-protection-agency&quot;},</p>
+
+<p class=MsoNormal>];</p>
+
+<p class=MsoNormal>const CAT_COLORS={&quot;Member
+Offices&quot;:{bg:&quot;#EEEDFE&quot;,text:&quot;#3C3489&quot;,border:&quot;#7F77DD&quot;},&quot;Animal
+Advocacy&quot;:{bg:&quot;#E1F5EE&quot;,text:&quot;#085041&quot;,border:&quot;#1D9E75&quot;},&quot;Health
+News&quot;:{bg:&quot;#FAECE7&quot;,text:&quot;#712B13&quot;,border:&quot;#D85A30&quot;},&quot;Congressional&quot;:{bg:&quot;#E6F1FB&quot;,text:&quot;#0C447C&quot;,border:&quot;#378ADD&quot;},&quot;Federal
+Register&quot;:{bg:&quot;#FAEEDA&quot;,text:&quot;#633806&quot;,border:&quot;#BA7517&quot;}};</p>
+
+<p class=MsoNormal>const
+STATUS_COLORS={&quot;Active&quot;:{bg:&quot;#EAF3DE&quot;,text:&quot;#3B6D11&quot;,border:&quot;#639922&quot;},&quot;Pending&quot;:{bg:&quot;#FAEEDA&quot;,text:&quot;#854F0B&quot;,border:&quot;#BA7517&quot;},&quot;Archived&quot;:{bg:&quot;#F1EFE8&quot;,text:&quot;#5F5E5A&quot;,border:&quot;#888780&quot;},&quot;Completed&quot;:{bg:&quot;#E1F5EE&quot;,text:&quot;#0F6E56&quot;,border:&quot;#1D9E75&quot;},&quot;Scheduled&quot;:{bg:&quot;#E6F1FB&quot;,text:&quot;#185FA5&quot;,border:&quot;#378ADD&quot;},&quot;Draft&quot;:{bg:&quot;#EEEDFE&quot;,text:&quot;#3C3489&quot;,border:&quot;#7F77DD&quot;},&quot;In
+Progress&quot;:{bg:&quot;#FAEEDA&quot;,text:&quot;#854F0B&quot;,border:&quot;#BA7517&quot;},&quot;Sent&quot;:{bg:&quot;#E1F5EE&quot;,text:&quot;#0F6E56&quot;,border:&quot;#1D9E75&quot;},&quot;Not
+Started&quot;:{bg:&quot;#F1EFE8&quot;,text:&quot;#5F5E5A&quot;,border:&quot;#888780&quot;},&quot;Cancelled&quot;:{bg:&quot;#FCEBEB&quot;,text:&quot;#A32D2D&quot;,border:&quot;#E24B4A&quot;}};</p>
+
+<p class=MsoNormal>const
+TRACKER_CATS=[&quot;Comms&quot;,&quot;Regulations&quot;,&quot;Tasks&quot;,&quot;Meetings&quot;];</p>
+
+<p class=MsoNormal>const
+COMMS_STATUSES=[&quot;Draft&quot;,&quot;Pending&quot;,&quot;Sent&quot;,&quot;Completed&quot;,&quot;Archived&quot;];</p>
+
+<p class=MsoNormal>const
+REG_STATUSES=[&quot;Active&quot;,&quot;Pending&quot;,&quot;Draft&quot;,&quot;Archived&quot;];</p>
+
+<p class=MsoNormal>const TASK_STATUSES=[&quot;Not Started&quot;,&quot;In
+Progress&quot;,&quot;Pending&quot;,&quot;Completed&quot;,&quot;Archived&quot;];</p>
+
+<p class=MsoNormal>const
+MTG_STATUSES=[&quot;Scheduled&quot;,&quot;Completed&quot;,&quot;Cancelled&quot;];</p>
+
+<p class=MsoNormal>const
+PRIORITIES=[&quot;High&quot;,&quot;Medium&quot;,&quot;Low&quot;];</p>
+
+<p class=MsoNormal>const OWNERS=[&quot;Sarah Chen&quot;,&quot;Marcus
+Lee&quot;,&quot;Dana Torres&quot;,&quot;James Okafor&quot;];</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>let
+feedItems=[],feedCat=&quot;All&quot;,feedKwOnly=false,feedSearch=&quot;&quot;,feedSource=&quot;All&quot;,currentTab=&quot;feed&quot;;</p>
+
+<p class=MsoNormal>let
+trackerItems=loadTracker(),trackerCat=&quot;All&quot;,trackerSearch=&quot;&quot;,trackerStatus=&quot;All&quot;,trackerOwner=&quot;All&quot;;</p>
+
+<p class=MsoNormal>let
+modalData=null,nextId=trackerItems.length?Math.max(...trackerItems.map(i=&gt;i.id))+1:1;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function loadTracker(){try{const
+d=localStorage.getItem(&quot;policyTracker&quot;);return
+d?JSON.parse(d):defaultTracker();}catch{return defaultTracker();}}</p>
+
+<p class=MsoNormal>function
+saveTracker(){try{localStorage.setItem(&quot;policyTracker&quot;,JSON.stringify(trackerItems));}catch{}}</p>
+
+<p class=MsoNormal>function defaultTracker(){return[</p>
+
+<p class=MsoNormal>  {id:1,cat:&quot;Comms&quot;,title:&quot;Agency Director
+Briefing — Q2 Update&quot;,owner:&quot;Sarah
+Chen&quot;,status:&quot;Completed&quot;,deadline:&quot;2026-03-15&quot;,priority:&quot;High&quot;,link:&quot;&quot;,notes:&quot;Sent
+to all department heads&quot;},</p>
+
+<p class=MsoNormal>  {id:2,cat:&quot;Comms&quot;,title:&quot;Constituent
+Outreach — Infrastructure Bill&quot;,owner:&quot;Marcus
+Lee&quot;,status:&quot;Pending&quot;,deadline:&quot;2026-04-01&quot;,priority:&quot;Medium&quot;,link:&quot;&quot;,notes:&quot;Awaiting
+call schedule confirmation&quot;},</p>
+
+<p class=MsoNormal>  {id:3,cat:&quot;Regulations&quot;,title:&quot;Public
+Records Act Compliance Review&quot;,owner:&quot;James
+Okafor&quot;,status:&quot;Active&quot;,deadline:&quot;2026-05-01&quot;,priority:&quot;High&quot;,link:&quot;&quot;,notes:&quot;Annual
+review cycle&quot;},</p>
+
+<p class=MsoNormal>  {id:4,cat:&quot;Regulations&quot;,title:&quot;FOIA Request
+Handling Policy Update&quot;,owner:&quot;Sarah
+Chen&quot;,status:&quot;Pending&quot;,deadline:&quot;2026-04-20&quot;,priority:&quot;Medium&quot;,link:&quot;&quot;,notes:&quot;Drafted,
+awaiting committee sign-off&quot;},</p>
+
+<p class=MsoNormal>  {id:5,cat:&quot;Tasks&quot;,title:&quot;Submit FY2027
+Budget Proposal&quot;,owner:&quot;Marcus Lee&quot;,status:&quot;In
+Progress&quot;,deadline:&quot;2026-04-10&quot;,priority:&quot;High&quot;,link:&quot;&quot;,notes:&quot;Finance
+dept to provide final figures&quot;},</p>
+
+<p class=MsoNormal>  {id:6,cat:&quot;Tasks&quot;,title:&quot;Conduct IT
+Security Audit&quot;,owner:&quot;James Okafor&quot;,status:&quot;In
+Progress&quot;,deadline:&quot;2026-04-25&quot;,priority:&quot;High&quot;,link:&quot;&quot;,notes:&quot;External
+auditor engaged&quot;},</p>
+
+<p class=MsoNormal>  {id:7,cat:&quot;Meetings&quot;,title:&quot;Interagency
+Coordination — Housing Dept&quot;,owner:&quot;Marcus
+Lee&quot;,status:&quot;Scheduled&quot;,deadline:&quot;2026-04-03&quot;,priority:&quot;High&quot;,link:&quot;&quot;,notes:&quot;Conference
+room B, 10am&quot;},</p>
+
+<p class=MsoNormal>  {id:8,cat:&quot;Meetings&quot;,title:&quot;Legislative
+Affairs Briefing&quot;,owner:&quot;Sarah
+Chen&quot;,status:&quot;Scheduled&quot;,deadline:&quot;2026-04-07&quot;,priority:&quot;High&quot;,link:&quot;&quot;,notes:&quot;Includes
+policy counsel&quot;},</p>
+
+<p class=MsoNormal>];}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function kwMatch(text){const
+t=(text||&quot;&quot;).toLowerCase();return
+KEYWORDS.filter(k=&gt;t.includes(k.toLowerCase()));}</p>
+
+<p class=MsoNormal>function timeAgo(d){const diff=Math.floor((Date.now()-new
+Date(d))/1000);if(!d||isNaN(diff)||diff&lt;0)return&quot;&quot;;if(diff&lt;60)return&quot;just
+now&quot;;if(diff&lt;3600)return Math.floor(diff/60)+&quot;m
+ago&quot;;if(diff&lt;86400)return Math.floor(diff/3600)+&quot;h
+ago&quot;;return Math.floor(diff/86400)+&quot;d ago&quot;;}</p>
+
+<p class=MsoNormal>function fmtDate(s){if(!s)return&quot;—&quot;;const d=new
+Date(s);return
+isNaN(d)?s:d.toLocaleDateString(&quot;en-US&quot;,{month:&quot;short&quot;,day:&quot;numeric&quot;,year:&quot;numeric&quot;});}</p>
+
+<p class=MsoNormal>function
+isOverdue(deadline,status){if(!deadline||[&quot;Completed&quot;,&quot;Archived&quot;,&quot;Cancelled&quot;].includes(status))return
+false;return new Date(deadline)&lt;new Date();}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>async function fetchFeeds(){</p>
+
+<p class=MsoNormal> 
+document.getElementById(&quot;lastRefresh&quot;).textContent=&quot;Refreshing…&quot;;</p>
+
+<p class=MsoNormal>  feedItems=[];</p>
+
+<p class=MsoNormal>  await Promise.allSettled(SOURCES.map(async src=&gt;{</p>
+
+<p class=MsoNormal>    try{const r=await fetch(src.rss);const j=await r.json();</p>
+
+<p class=MsoNormal>     
+if(j.status===&quot;ok&quot;&amp;&amp;j.items){j.items.slice(0,10).forEach(it=&gt;{const
+text=(it.title||&quot;&quot;)+&quot;
+&quot;+(it.description||&quot;&quot;);const
+kws=kwMatch(text);feedItems.push({id:src.id+&quot;-&quot;+(it.guid||it.link),source:src.label,cat:src.cat,title:it.title||&quot;Untitled&quot;,link:it.link||src.url,date:it.pubDate||&quot;&quot;,keywords:kws,flagged:kws.length&gt;0});});}</p>
+
+<p class=MsoNormal>    }catch{}</p>
+
+<p class=MsoNormal>  }));</p>
+
+<p class=MsoNormal>  feedItems.sort((a,b)=&gt;new Date(b.date)-new
+Date(a.date));</p>
+
+<p class=MsoNormal>  const t=new
+Date();document.getElementById(&quot;lastRefresh&quot;).textContent=&quot;Updated
+&quot;+t.toLocaleTimeString([],{hour:&quot;2-digit&quot;,minute:&quot;2-digit&quot;});</p>
+
+<p class=MsoNormal>  if(currentTab===&quot;feed&quot;)renderFeed();</p>
+
+<p class=MsoNormal>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function
+showTab(tab,btn){currentTab=tab;document.querySelectorAll(&quot;.nav-tab&quot;).forEach(b=&gt;b.classList.remove(&quot;active&quot;));btn.classList.add(&quot;active&quot;);render();}</p>
+
+<p class=MsoNormal>function
+render(){if(currentTab===&quot;feed&quot;)renderFeed();else
+if(currentTab===&quot;tracker&quot;)renderTracker();else renderSources();}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function renderFeed(){</p>
+
+<p class=MsoNormal>  const cats=[&quot;All&quot;,...new
+Set(SOURCES.map(s=&gt;s.cat))];</p>
+
+<p class=MsoNormal>  const sources=[&quot;All&quot;,...new
+Set(feedItems.map(i=&gt;i.source))].sort();</p>
+
+<p class=MsoNormal>  const
+visible=feedItems.filter(it=&gt;{if(feedCat!==&quot;All&quot;&amp;&amp;it.cat!==feedCat)return
+false;if(feedKwOnly&amp;&amp;!it.flagged)return
+false;if(feedSource!==&quot;All&quot;&amp;&amp;it.source!==feedSource)return
+false;if(feedSearch&amp;&amp;!it.title.toLowerCase().includes(feedSearch.toLowerCase()))return
+false;return true;});</p>
+
+<p class=MsoNormal>  const flagged=feedItems.filter(i=&gt;i.flagged).length;</p>
+
+<p class=MsoNormal>  let html=`&lt;div
+class=&quot;stat-grid&quot;&gt;${[{l:&quot;Total
+items&quot;,v:feedItems.length,s:&quot;across all
+sources&quot;,c:&quot;&quot;},{l:&quot;Keyword
+matches&quot;,v:flagged,s:&quot;flagged
+items&quot;,c:&quot;color:#BA7517&quot;},{l:&quot;Sources
+monitored&quot;,v:SOURCES.length,s:&quot;live
+feeds&quot;,c:&quot;&quot;},{l:&quot;Showing&quot;,v:visible.length,s:&quot;after
+filters&quot;,c:&quot;&quot;}].map(s=&gt;`&lt;div
+class=&quot;stat-card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;${s.l}&lt;/div&gt;&lt;div
+class=&quot;stat-val&quot;
+style=&quot;${s.c}&quot;&gt;${s.v}&lt;/div&gt;&lt;div
+class=&quot;stat-sub&quot;&gt;${s.s}&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;</p>
+
+<p class=MsoNormal>  html+=`&lt;div class=&quot;filter-bar&quot;
+style=&quot;margin-bottom:8px&quot;&gt;${cats.map(c=&gt;`&lt;button
+class=&quot;pill-btn${feedCat===c?&quot; active&quot;:&quot;&quot;}&quot;
+onclick=&quot;feedCat='${c}';renderFeed()&quot;&gt;${c}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;</p>
+
+<p class=MsoNormal>  &lt;div class=&quot;filter-bar&quot;&gt;&lt;input
+placeholder=&quot;Search headlines…&quot; value=&quot;${feedSearch}&quot;
+oninput=&quot;feedSearch=this.value;renderFeed()&quot;
+style=&quot;width:200px&quot;&gt;&lt;select onchange=&quot;feedSource=this.value;renderFeed()&quot;&gt;${sources.map(s=&gt;`&lt;option${feedSource===s?&quot;
+selected&quot;:&quot;&quot;}&gt;${s}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;label
+class=&quot;kw-toggle&quot;&gt;&lt;input type=&quot;checkbox&quot;${feedKwOnly?&quot;
+checked&quot;:&quot;&quot;}
+onchange=&quot;feedKwOnly=this.checked;renderFeed()&quot;&gt; Keyword matches
+only&lt;/label&gt;&lt;/div&gt;`;</p>
+
+<p class=MsoNormal>  html+=`&lt;div class=&quot;feed-wrap&quot;&gt;`;</p>
+
+<p class=MsoNormal>  if(!visible.length){html+=`&lt;div
+class=&quot;empty&quot;&gt;${feedItems.length===0?&quot;Fetching feeds — click
+Refresh Feed to load&quot;:&quot;No items match your
+filters.&quot;}&lt;/div&gt;`;}</p>
+
+<p class=MsoNormal>  else{visible.forEach((it,i)=&gt;{const
+cc=CAT_COLORS[it.cat]||{bg:&quot;#eee&quot;,text:&quot;#333&quot;,border:&quot;#ccc&quot;};html+=`&lt;div
+class=&quot;feed-item&quot;&gt;&lt;div
+style=&quot;flex:1;min-width:0&quot;&gt;&lt;div class=&quot;feed-meta&quot;&gt;&lt;span
+class=&quot;badge&quot;
+style=&quot;background:${cc.bg};color:${cc.text};border:0.5px solid
+${cc.border}&quot;&gt;${it.source}&lt;/span&gt;${it.flagged?`&lt;span
+class=&quot;badge&quot; style=&quot;background:#FAEEDA;color:#633806;border:0.5px
+solid #BA7517&quot;&gt;keyword match&lt;/span&gt;`:&quot;&quot;}&lt;span
+class=&quot;time-ago&quot;&gt;${timeAgo(it.date)}&lt;/span&gt;&lt;/div&gt;&lt;a
+class=&quot;feed-title&quot; href=&quot;${it.link}&quot;
+target=&quot;_blank&quot;&gt;${it.title}&lt;/a&gt;${it.flagged&amp;&amp;it.keywords.length?`&lt;div
+class=&quot;kw-chips&quot;&gt;${it.keywords.map(k=&gt;`&lt;span
+class=&quot;kw-chip&quot;&gt;${k}&lt;/span&gt;`).join(&quot;&quot;)}&lt;/div&gt;`:&quot;&quot;}&lt;/div&gt;&lt;/div&gt;`;});}</p>
+
+<p class=MsoNormal>  html+=`&lt;/div&gt;&lt;div
+style=&quot;font-size:11px;color:#aaa;margin-top:8px;text-align:right&quot;&gt;${visible.length}
+of ${feedItems.length} items · Twitter/X: export keyword results from
+Brandwatch/Meltwater&lt;/div&gt;`;</p>
+
+<p class=MsoNormal> 
+document.getElementById(&quot;main-content&quot;).innerHTML=html;</p>
+
+<p class=MsoNormal>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function renderTracker(){</p>
+
+<p class=MsoNormal>  const allCats=[&quot;All&quot;,...TRACKER_CATS];</p>
+
+<p class=MsoNormal>  const
+statuses=[&quot;All&quot;,&quot;Active&quot;,&quot;Pending&quot;,&quot;Draft&quot;,&quot;In
+Progress&quot;,&quot;Scheduled&quot;,&quot;Completed&quot;,&quot;Not
+Started&quot;,&quot;Sent&quot;,&quot;Archived&quot;,&quot;Cancelled&quot;];</p>
+
+<p class=MsoNormal>  const
+visible=trackerItems.filter(it=&gt;{if(trackerCat!==&quot;All&quot;&amp;&amp;it.cat!==trackerCat)return
+false;if(trackerStatus!==&quot;All&quot;&amp;&amp;it.status!==trackerStatus)return
+false;if(trackerOwner!==&quot;All&quot;&amp;&amp;it.owner!==trackerOwner)return
+false;if(trackerSearch&amp;&amp;!(it.title+it.notes).toLowerCase().includes(trackerSearch.toLowerCase()))return
+false;return true;});</p>
+
+<p class=MsoNormal>  const
+open=trackerItems.filter(i=&gt;![&quot;Completed&quot;,&quot;Archived&quot;,&quot;Cancelled&quot;].includes(i.status)).length;</p>
+
+<p class=MsoNormal>  const
+highPri=trackerItems.filter(i=&gt;i.priority===&quot;High&quot;&amp;&amp;![&quot;Completed&quot;,&quot;Archived&quot;].includes(i.status)).length;</p>
+
+<p class=MsoNormal>  const soon=trackerItems.filter(i=&gt;{const d=new
+Date(i.deadline),n=new Date();return
+d&gt;=n&amp;&amp;(d-n)/86400000&lt;=7;}).length;</p>
+
+<p class=MsoNormal>  let html=`&lt;div
+class=&quot;stat-grid&quot;&gt;${[{l:&quot;Total
+entries&quot;,v:trackerItems.length,s:&quot;all
+categories&quot;,c:&quot;&quot;},{l:&quot;Open items&quot;,v:open,s:&quot;not
+completed&quot;,c:&quot;&quot;},{l:&quot;High priority open&quot;,v:highPri,s:&quot;need
+attention&quot;,c:&quot;color:#A32D2D&quot;},{l:&quot;Due within 7
+days&quot;,v:soon,s:&quot;upcoming
+deadlines&quot;,c:&quot;color:#854F0B&quot;}].map(s=&gt;`&lt;div
+class=&quot;stat-card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;${s.l}&lt;/div&gt;&lt;div
+class=&quot;stat-val&quot;
+style=&quot;${s.c}&quot;&gt;${s.v}&lt;/div&gt;&lt;div
+class=&quot;stat-sub&quot;&gt;${s.s}&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;</p>
+
+<p class=MsoNormal>  html+=`&lt;div class=&quot;filter-bar&quot;
+style=&quot;margin-bottom:8px&quot;&gt;${allCats.map(c=&gt;`&lt;button
+class=&quot;pill-btn${trackerCat===c?&quot; active&quot;:&quot;&quot;}&quot;
+onclick=&quot;trackerCat='${c}';renderTracker()&quot;&gt;${c}${c===&quot;All&quot;?&quot;&quot;:&quot;
+(&quot;+trackerItems.filter(i=&gt;i.cat===c).length+&quot;)&quot;}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;</p>
+
+<p class=MsoNormal>  &lt;div class=&quot;filter-bar&quot;&gt;&lt;input
+placeholder=&quot;Search…&quot; value=&quot;${trackerSearch}&quot;
+oninput=&quot;trackerSearch=this.value;renderTracker()&quot;
+style=&quot;width:180px&quot;&gt;&lt;select onchange=&quot;trackerStatus=this.value;renderTracker()&quot;&gt;${statuses.map(s=&gt;`&lt;option${trackerStatus===s?&quot;
+selected&quot;:&quot;&quot;}&gt;${s}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;select
+onchange=&quot;trackerOwner=this.value;renderTracker()&quot;&gt;&lt;option&gt;All&lt;/option&gt;${OWNERS.map(o=&gt;`&lt;option${trackerOwner===o?&quot;
+selected&quot;:&quot;&quot;}&gt;${o}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;button
+class=&quot;add-btn&quot; onclick=&quot;openModal(null)&quot;&gt;+ Add
+entry&lt;/button&gt;&lt;/div&gt;`;</p>
+
+<p class=MsoNormal>  const cols=&quot;2.5fr 1fr 1fr 1fr 1.2fr&quot;;</p>
+
+<p class=MsoNormal>  html+=`&lt;div class=&quot;tracker-wrap&quot;&gt;&lt;div
+class=&quot;tracker-head&quot;
+style=&quot;grid-template-columns:${cols}&quot;&gt;&lt;span&gt;Title&lt;/span&gt;&lt;span&gt;Category&lt;/span&gt;&lt;span&gt;Owner&lt;/span&gt;&lt;span&gt;Status&lt;/span&gt;&lt;span&gt;Deadline&lt;/span&gt;&lt;/div&gt;`;</p>
+
+<p class=MsoNormal>  if(!visible.length){html+=`&lt;div
+class=&quot;empty&quot;&gt;No entries match your filters.&lt;/div&gt;`;}</p>
+
+<p class=MsoNormal>  else{visible.forEach((it)=&gt;{const
+cc=CAT_COLORS[it.cat]||{bg:&quot;#eee&quot;,text:&quot;#333&quot;,border:&quot;#ccc&quot;};const
+sc=STATUS_COLORS[it.status]||{bg:&quot;#eee&quot;,text:&quot;#333&quot;,border:&quot;#ccc&quot;};const
+od=isOverdue(it.deadline,it.status);const
+pc=it.priority===&quot;High&quot;?&quot;#A32D2D&quot;:it.priority===&quot;Medium&quot;?&quot;#BA7517&quot;:&quot;#3B6D11&quot;;html+=`&lt;div
+class=&quot;tracker-row&quot; style=&quot;grid-template-columns:${cols}&quot;
+onclick=&quot;openModal(${it.id})&quot;&gt;&lt;div&gt;&lt;div
+class=&quot;row-title&quot;&gt;&lt;span class=&quot;priority-dot&quot;
+style=&quot;background:${pc}&quot;&gt;&lt;/span&gt;${it.title}&lt;/div&gt;${it.notes?`&lt;div
+class=&quot;row-note&quot;&gt;${it.notes.length&gt;60?it.notes.slice(0,60)+&quot;…&quot;:it.notes}&lt;/div&gt;`:&quot;&quot;}&lt;/div&gt;&lt;div&gt;&lt;span
+class=&quot;badge&quot;
+style=&quot;background:${cc.bg};color:${cc.text};border:0.5px solid ${cc.border}&quot;&gt;${it.cat}&lt;/span&gt;&lt;/div&gt;&lt;div
+style=&quot;font-size:12px;color:#666&quot;&gt;${it.owner.split(&quot;
+&quot;)[0]}&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;status-badge&quot;
+style=&quot;background:${sc.bg};color:${sc.text};border:0.5px solid
+${sc.border}&quot;&gt;${it.status}&lt;/span&gt;&lt;/div&gt;&lt;div
+style=&quot;font-size:12px&quot;
+class=&quot;${od?&quot;overdue&quot;:&quot;&quot;}&quot;&gt;${fmtDate(it.deadline)}${od?&quot;
+<span style='font-family:"Apple Color Emoji"'>⚠</span>&quot;:&quot;&quot;}&lt;/div&gt;&lt;/div&gt;`;});}</p>
+
+<p class=MsoNormal>  html+=`&lt;/div&gt;&lt;div
+style=&quot;font-size:11px;color:#aaa;margin-top:8px;text-align:right&quot;&gt;${visible.length}
+of ${trackerItems.length} entries · Data saved in browser&lt;/div&gt;`;</p>
+
+<p class=MsoNormal> 
+document.getElementById(&quot;main-content&quot;).innerHTML=html;</p>
+
+<p class=MsoNormal>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function renderSources(){</p>
+
+<p class=MsoNormal>  let html=`&lt;div
+style=&quot;margin-bottom:1.5rem&quot;&gt;&lt;div
+style=&quot;font-size:13px;font-weight:500;margin-bottom:8px&quot;&gt;Keywords
+monitored&lt;/div&gt;&lt;div
+class=&quot;kw-grid&quot;&gt;${KEYWORDS.map(k=&gt;`&lt;span class=&quot;kw-pill&quot;&gt;${k}&lt;/span&gt;`).join(&quot;&quot;)}&lt;/div&gt;&lt;/div&gt;&lt;div
+style=&quot;font-size:13px;font-weight:500;margin-bottom:10px&quot;&gt;Sources
+(${SOURCES.length})&lt;/div&gt;&lt;div class=&quot;source-grid&quot;&gt;`;</p>
+
+<p class=MsoNormal>  SOURCES.forEach(s=&gt;{const
+cc=CAT_COLORS[s.cat]||{bg:&quot;#eee&quot;,text:&quot;#333&quot;,border:&quot;#ccc&quot;};html+=`&lt;div
+class=&quot;source-card&quot;&gt;&lt;div
+style=&quot;display:flex;justify-content:space-between;align-items:flex-start&quot;&gt;&lt;div
+class=&quot;source-name&quot;&gt;${s.label}&lt;/div&gt;&lt;span
+class=&quot;badge&quot;
+style=&quot;background:${cc.bg};color:${cc.text};border:0.5px solid
+${cc.border};font-size:10px&quot;&gt;${s.cat}&lt;/span&gt;&lt;/div&gt;&lt;a
+class=&quot;source-link&quot; href=&quot;${s.url}&quot;
+target=&quot;_blank&quot;&gt;${s.url.replace(&quot;https://&quot;,&quot;&quot;)}&lt;/a&gt;&lt;/div&gt;`;});</p>
+
+<p class=MsoNormal>  html+=`&lt;/div&gt;&lt;div
+style=&quot;margin-top:1.5rem;padding:14px;background:#f5f5f3;border-radius:10px;font-size:12px;color:#666;line-height:1.7&quot;&gt;&lt;strong&gt;Twitter/X:&lt;/strong&gt;
+Use Brandwatch or Meltwater to monitor keywords. Export results and log as
+Comms entries.&lt;br&gt;&lt;strong&gt;Naomi Charalambakis, PhD:&lt;/strong&gt;
+No public RSS — monitor via Google Alerts or your social listening
+tool.&lt;br&gt;&lt;strong&gt;Feed not loading?&lt;/strong&gt; Some House member
+sites block RSS. Open their site directly via the link above.&lt;/div&gt;`;</p>
+
+<p class=MsoNormal> 
+document.getElementById(&quot;main-content&quot;).innerHTML=html;</p>
+
+<p class=MsoNormal>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function openModal(id){</p>
+
+<p class=MsoNormal>  const
+item=id?trackerItems.find(i=&gt;i.id===id):{id:null,cat:trackerCat===&quot;All&quot;?&quot;Tasks&quot;:trackerCat,title:&quot;&quot;,owner:OWNERS[0],status:&quot;Pending&quot;,deadline:&quot;&quot;,priority:&quot;Medium&quot;,link:&quot;&quot;,notes:&quot;&quot;};</p>
+
+<p class=MsoNormal>  if(!item)return;</p>
+
+<p class=MsoNormal>  modalData={...item};</p>
+
+<p class=MsoNormal>  const
+statusOpts=modalData.cat===&quot;Comms&quot;?COMMS_STATUSES:modalData.cat===&quot;Regulations&quot;?REG_STATUSES:modalData.cat===&quot;Tasks&quot;?TASK_STATUSES:MTG_STATUSES;</p>
+
+<p class=MsoNormal>  const
+overlay=document.createElement(&quot;div&quot;);overlay.className=&quot;modal-overlay&quot;;overlay.id=&quot;modalOverlay&quot;;overlay.onclick=e=&gt;{if(e.target===overlay)closeModal();};</p>
+
+<p class=MsoNormal>  overlay.innerHTML=`&lt;div
+class=&quot;modal&quot;&gt;&lt;div class=&quot;modal-header&quot;&gt;&lt;span
+class=&quot;modal-title&quot;&gt;${id?&quot;Edit entry&quot;:&quot;New
+entry&quot;}&lt;/span&gt;&lt;button class=&quot;modal-close&quot; onclick=&quot;closeModal()&quot;&gt;×&lt;/button&gt;&lt;/div&gt;${[[&quot;Title&quot;,&quot;title&quot;,&quot;text&quot;],[&quot;Category&quot;,&quot;cat&quot;,&quot;select&quot;,TRACKER_CATS],[&quot;Owner&quot;,&quot;owner&quot;,&quot;select&quot;,OWNERS],[&quot;Status&quot;,&quot;status&quot;,&quot;select&quot;,statusOpts],[&quot;Priority&quot;,&quot;priority&quot;,&quot;select&quot;,PRIORITIES],[&quot;Deadline&quot;,&quot;deadline&quot;,&quot;date&quot;],[&quot;Related
+document / link&quot;,&quot;link&quot;,&quot;text&quot;],[&quot;Notes&quot;,&quot;notes&quot;,&quot;textarea&quot;]].map(([lbl,key,type,opts])=&gt;`&lt;div
+class=&quot;field-group&quot;&gt;&lt;label
+class=&quot;field-label&quot;&gt;${lbl}&lt;/label&gt;${type===&quot;select&quot;?`&lt;select
+id=&quot;mf_${key}&quot;
+onchange=&quot;modalData['${key}']=this.value${key===&quot;cat&quot;?&quot;;refreshStatusOpts()&quot;:&quot;&quot;}&quot;&gt;${(opts||[]).map(o=&gt;`&lt;option${modalData[key]===o?&quot;
+selected&quot;:&quot;&quot;}&gt;${o}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`:type===&quot;textarea&quot;?`&lt;textarea
+id=&quot;mf_${key}&quot; rows=&quot;3&quot;
+oninput=&quot;modalData['${key}']=this.value&quot;&gt;${modalData[key]||&quot;&quot;}&lt;/textarea&gt;`:`&lt;input
+type=&quot;${type}&quot; id=&quot;mf_${key}&quot;
+value=&quot;${modalData[key]||&quot;&quot;}&quot; oninput=&quot;modalData['${key}']=this.value&quot;&gt;`}&lt;/div&gt;`).join(&quot;&quot;)}&lt;div
+class=&quot;modal-actions&quot;&gt;${id?`&lt;button
+class=&quot;btn-delete&quot;
+onclick=&quot;deleteEntry(${id})&quot;&gt;Delete&lt;/button&gt;`:&quot;&quot;}&lt;button
+class=&quot;btn-cancel&quot;
+onclick=&quot;closeModal()&quot;&gt;Cancel&lt;/button&gt;&lt;button
+class=&quot;btn-save&quot;
+onclick=&quot;saveEntry()&quot;&gt;Save&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;</p>
+
+<p class=MsoNormal>  document.body.appendChild(overlay);</p>
+
+<p class=MsoNormal>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>function refreshStatusOpts(){const cat=modalData.cat;const
+opts=cat===&quot;Comms&quot;?COMMS_STATUSES:cat===&quot;Regulations&quot;?REG_STATUSES:cat===&quot;Tasks&quot;?TASK_STATUSES:MTG_STATUSES;const
+sel=document.getElementById(&quot;mf_status&quot;);if(sel){sel.innerHTML=opts.map(o=&gt;`&lt;option&gt;${o}&lt;/option&gt;`).join(&quot;&quot;);modalData.status=opts[0];}}</p>
+
+<p class=MsoNormal>function closeModal(){const
+o=document.getElementById(&quot;modalOverlay&quot;);if(o)o.remove();}</p>
+
+<p class=MsoNormal>function
+saveEntry(){if(!modalData.title.trim()){alert(&quot;Please enter a
+title.&quot;);return;}if(modalData.id){trackerItems=trackerItems.map(i=&gt;i.id===modalData.id?{...modalData}:i);}else{trackerItems.push({...modalData,id:nextId++});}saveTracker();closeModal();renderTracker();}</p>
+
+<p class=MsoNormal>function deleteEntry(id){if(!confirm(&quot;Delete this
+entry?&quot;))return;trackerItems=trackerItems.filter(i=&gt;i.id!==id);saveTracker();closeModal();renderTracker();}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>fetchFeeds();</p>
+
+<p class=MsoNormal>setInterval(fetchFeeds,15*60*1000);</p>
+
+<p class=MsoNormal>renderFeed();</p>
+
+<p class=MsoNormal>&lt;/script&gt;</p>
+
+<p class=MsoNormal>&lt;/body&gt;</p>
+
+<p class=MsoNormal>&lt;/html&gt;</p>
+
+</div>
+
+</body>
+
+</html>
